@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Clicker</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            text-align: center; 
+            background: linear-gradient(135deg, #1a1a00, #000); /* მუქი გრადიენტი */
+            color: #FFD700; 
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 { font-size: 3em; text-shadow: 0 0 10px #FFD700; }
+        
+        #clicker { 
+            width: 200px; height: 200px; 
+            border-radius: 50%; 
+            font-size: 80px; 
+            background: #111; 
+            border: 5px solid #FFD700; 
+            cursor: pointer; 
+            box-shadow: 0 0 20px #FFD700;
+            transition: transform 0.1s;
+        }
+        #clicker:active { transform: scale(0.95); }
+
+        .menu { 
+            display: none; 
+            background: rgba(20, 20, 20, 0.9); 
+            padding: 30px; 
+            margin: 20px auto; 
+            max-width: 400px;
+            border: 2px solid #FFD700;
+            border-radius: 20px; 
+        }
+        button { 
+            padding: 15px 30px; 
+            margin: 10px; 
+            cursor: pointer; 
+            background-color: #000; 
+            color: #FFD700; 
+            border: 2px solid #FFD700; 
+            font-size: 1.2em;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #FFD700;
+        }
+        button:hover { background-color: #FFD700; color: #000; }
+        
+        input { 
+            background: #222; color: #FFD700; 
+            border: 1px solid #FFD700; padding: 10px; 
+            font-size: 1.1em; border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Coins: <span id="coins">0</span></h1>
+    <h3>Multiplier: <span id="mult">1</span>x</h3>
+    
+    <!-- კლიკერი -->
+    <button id="clicker" onclick="addCoin()">💰</button>
+    <br><br>
+    
+    <button onclick="toggleMenu('shopMenu')">🚀 მაღაზია</button>
+    <button onclick="openAPanel()">⚙️ APanel</button>
+
+    <!-- მაღაზია -->
+    <div id="shopMenu" class="menu">
+        <h2 style="color: #fff;">მაღაზია</h2>
+        <button onclick="activateBoost(2)">2x Boost</button><br>
+        <button onclick="activateBoost(4)">4x Boost (მიწერე gigantich)</button><br>
+        <button onclick="activateBoost(5)">5x Boost</button>
+    </div>
+
+    <!-- APanel -->
+    <div id="aPanel" class="menu">
+        <h2 style="color: #fff;">APanel</h2>
+        <input type="text" id="cheatCode" placeholder="შეიყვანე კოდი">
+        <button onclick="checkCode()">გააქტიურება</button>
+    </div>
+
+    <script>
+        let coins = 0;
+        let multiplier = 1;
+
+        function addCoin() {
+            coins += 1 * multiplier;
+            document.getElementById('coins').innerText = coins;
+        }
+
+        function toggleMenu(id) {
+            let el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function activateBoost(val) {
+            // აქ ვეუბნებით რომ ფასი აღარ არის, პირდაპირ გადადის კოდის შეყვანის ლოგიკაზე
+            alert("გთხოვთ, APanel-ში შეიყვანოთ ბუსტის კოდი!");
+            toggleMenu('shopMenu');
+            toggleMenu('aPanel');
+        }
+
+        function openAPanel() {
+            let pass = prompt("შეიყვანეთ APanel პაროლი:");
+            if(pass === "12345678") {
+                document.getElementById('aPanel').style.display = 'block';
+            } else {
+                alert("არასწორი პაროლი!");
+            }
+        }
+
+        function checkCode() {
+            let code = document.getElementById('cheatCode').value;
+            
+            // 2x Boost კოდი
+            if(code === "eigebijo") {
+                multiplier = 2;
+                document.getElementById('mult').innerText = multiplier;
+                alert("2x ბუსტი გააქტიურდა!");
+            } 
+            // 4x Boost კოდი
+            else if(code === "gigantich") {
+                let pass4x = prompt("საჭიროა 4x-ის პაროლი:");
+                if(pass4x === "klicker") {
+                    multiplier = 4;
+                    document.getElementById('mult').innerText = multiplier;
+                    alert("4x ბუსტი გააქტიურდა!");
+                } else {
+                    alert("არასწორი პაროლი!");
+                }
+            }
+            // 5x Boost კოდი (დავამატე ლოგიკა)
+            else if(code === "gigantich5") {
+                multiplier = 5;
+                document.getElementById('mult').innerText = multiplier;
+                alert("5x ბუსტი გააქტიურდა!");
+            }
+            else {
+                alert("კოდი არასწორია!");
+            }
+        }
+    </script>
+</body>
+</html>
